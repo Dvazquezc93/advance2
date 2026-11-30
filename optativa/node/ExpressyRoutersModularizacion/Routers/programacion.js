@@ -21,7 +21,7 @@ routerProgramacion.get('/:lenguaje',(req,res)=>{
     // Lee el parámetro dinámico :lenguaje.
     const lenguaje = req.params.lenguaje
     // Filtra el catálogo para conservar los cursos de ese lenguaje.
-    const resultados = programacion.filter(curso => curso.lenguaje ===lenguaje)
+    const resultados = programacion.filter(curso => curso.lenguaje ==lenguaje)
     // Responde con 404 cuando no hay coincidencias.
     if(resultados.length===0){
         return res.status(404).send("no se encontraron curso de "+lenguaje)
@@ -39,7 +39,7 @@ routerProgramacion.get('/:lenguaje/:nivel',(req,res)=>{
     const lenguaje = req.params.lenguaje
     const nivel = req.params.nivel
     // Filtra el catálogo por lenguaje y nivel; 
-    const resultados = programacion.filter(curso => curso.lenguaje ===lenguaje && curso.nivel===nivel)
+    const resultados = programacion.filter(curso => curso.lenguaje ==lenguaje && curso.nivel===nivel)
     // Responde con 404 cuando no encuentra cursos para ese lenguaje.
     if(resultados.length===0){
         return res.status(404).send("no se encontraron curso de "+lenguaje)
@@ -58,14 +58,50 @@ routerProgramacion.post('/', (req, res)=>{
     programacion.push(cursoNuevo)
     res.send(JSON.stringify(programacion))
 })
+// enviar todo el body
 routerProgramacion.put('/:id', (req, res)=>{
     const cursoActualizado =req.body
     const id= req.params.id
-    const indice = programacion.findIndex(curso=> curso.id ===id)
+    const indice = programacion.findIndex(curso=> curso.id ==id)
     if (indice>=0) {
         programacion[indice]=cursoActualizado
     }
+    else{
+        return res.status(404).send("No se encontro el curso con el siguiente identificador "+id)
+    }
    
+    res.send(JSON.stringify(programacion))
+})
+//enviar solo los parametros que vamos a cambiar
+routerProgramacion.patch('/:id', (req, res)=>{
+    const infoActualizada =req.body
+    const id= req.params.id
+    const indice = programacion.findIndex(curso=> curso.id ==id)
+    if (indice>=0) {
+       const cursoModificar= programacion[indice]
+       Object.assign(cursoModificar, infoActualizada)
+    }
+    else{
+        return res.status(404).send("No se encontro el curso con el siguiente identificador "+id)
+    }
+   
+    res.send(JSON.stringify(programacion))
+})
+
+routerProgramacion.delete('/:id', (req, res)=>{
+   
+    const id= req.params.id
+    const indice = programacion.findIndex(curso=> curso.id ==id)
+    
+    if (indice>=0) {
+       
+       programacion.splice(indice,1)
+       
+    }
+    else{
+        return res.status(404).send("No se encontro el curso con el siguiente identificador "+id)
+    }
+    
     res.send(JSON.stringify(programacion))
 })
 

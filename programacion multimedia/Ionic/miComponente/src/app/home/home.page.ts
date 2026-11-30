@@ -9,6 +9,7 @@ import { Component } from '@angular/core';
 export class HomePage {
   nombre:string ="Daniel"
   apellidos:string ="Vázquez Chinchilla"
+  propagar:string =""
   usuarios: any=[
     {nombre:'Eduardo',
       edad:37
@@ -24,5 +25,11 @@ export class HomePage {
     },
   ]
   constructor() {}
+ procesarPropagar(event:string){
+    alert("Hola lo que has tecleado en el componente hijo es: "+event )
+  }
+  procesarPropagar2(event:string){
 
+  this.propagar=event
+  }
 }

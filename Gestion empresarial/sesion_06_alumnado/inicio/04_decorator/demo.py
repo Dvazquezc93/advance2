@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-
+from practica import ConContador
 
 
 class Emisor(ABC):
@@ -28,15 +28,13 @@ class ConRegistro(DecoradorBasico):
         self.registros.append(f"FIN {numero}")
         return resultado
 
-class ConContador(DecoradorBasico):
-    def __init__(self, interior:Emisor, registros:list[str]):
-            super().__init__(interior)
-            self.registros =registros
+
 def main()->None:
     registros :list[str]=[]
-    emisor = ConRegistro[EmisorBasico(), registros]
+    emisor = ConContador(ConRegistro[EmisorBasico(), registros])
     print(emisor.emitir("F-001"))
     print(registros)
+    print(emisor.exitos)
 
 if __name__ == "__main__":
     main()

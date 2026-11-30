@@ -42,4 +42,56 @@ routerMatematicas.get('/:tema/:nivel',(req,res)=>{
     // Envía los cursos coincidentes al cliente.
     res.send(JSON.stringify(resultados))
 })
+routerMatematicas.post('/', (req, res)=>{
+    let cursoNuevo =req.body
+    matematicas.push(cursoNuevo)
+    res.send(JSON.stringify(matematicas))
+})
+// enviar todo el body
+routerMatematicas.put('/:id', (req, res)=>{
+    const cursoActualizado =req.body
+    const id= req.params.id
+    const indice = matematicas.findIndex(curso=> curso.id ==id)
+    if (indice>=0) {
+        matematicas[indice]=cursoActualizado
+    }
+    else{
+        return res.status(404).send("No se encontro el curso con el siguiente identificador "+id)
+    }
+   
+    res.send(JSON.stringify(matematicas))
+})
+//enviar solo los parametros que vamos a cambiar
+routerMatematicas.patch('/:id', (req, res)=>{
+    const infoActualizada =req.body
+    const id= req.params.id
+    const indice = matematicas.findIndex(curso=> curso.id ==id)
+    if (indice>=0) {
+       const cursoModificar= matematicas[indice]
+       Object.assign(cursoModificar, infoActualizada)
+    }
+    else{
+        return res.status(404).send("No se encontro el curso con el siguiente identificador "+id)
+    }
+   
+    res.send(JSON.stringify(matematicas))
+})
+
+routerMatematicas.delete('/:id', (req, res)=>{
+   
+    const id= req.params.id
+    const indice = matematicas.findIndex(curso=> curso.id ==id)
+    
+    if (indice>=0) {
+       
+      matematicas.splice(indice,1)
+       
+    }
+    else{
+        return res.status(404).send("No se encontro el curso con el siguiente identificador "+id)
+    }
+    
+    res.send(JSON.stringify(matematicas))
+})
+
 module.exports =routerMatematicas

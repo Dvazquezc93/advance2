@@ -60,3 +60,19 @@ Content-Type: application/json
     "vistas": 8000,
     "nivel": "Dios Destructor"
   }
+
+###
+PATCH  http://localhost:3000/api/cursos/programacion/1
+Content-Type: application/json
+
+ {
+    "id": 1,
+    "titulo": "Python avanzado",
+    "nivel": "Avanzado"
+    
+  }
+###
+DELETE  http://localhost:3000/api/cursos/programacion/9
+
+###
+GET   http://localhost:3000/api/cursos/programacion/
