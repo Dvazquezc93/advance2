@@ -46,7 +46,14 @@ export class RestarButton {
         // Al hacer clic, reinicia el combate en phaseone
         this.startButton.on('pointerdown', () => {
             console.log("Reiniciando combate...");
-            this.relatedScene.scene.start('phaseone');
+            this.relatedScene.scene.start('loadingboss', {
+                target: 'phaseone',
+                level: 'NIVEL 1',
+                boss: 'ÁNIMA',
+                description: 'El enviado de los fayth espera al final del Santuario.',
+                texture: 'loading_anima',
+                path: 'images/anima.png'
+            });
         });
     }
 }

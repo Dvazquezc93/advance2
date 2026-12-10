@@ -7,6 +7,7 @@ export class Gameover extends Phaser.Scene {
             this.restartButton = new RestarButton(this);
     }
     preload() {
+        this.load.image('background', 'images/background.png');
         this.load.image('gameover', 'images/gameover.png');
         //precargamos restrartbutton
         this.restartButton.preload();

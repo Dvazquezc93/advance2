@@ -32,7 +32,14 @@ export class StartButton {
         });
 
         this.startButton.on('pointerdown', () => {
-            this.relatedScene.scene.start('phaseone');
+            this.relatedScene.scene.start('loadingboss', {
+                target: 'phaseone',
+                level: 'NIVEL 1',
+                boss: 'ÁNIMA',
+                description: 'El enviado de los fayth espera al final del Santuario.',
+                texture: 'loading_anima',
+                path: 'images/anima.png'
+            });
         });
     }
 }

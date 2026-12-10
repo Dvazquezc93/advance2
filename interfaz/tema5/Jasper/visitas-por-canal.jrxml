@@ -1,0 +1,163 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="Blank_A4" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c2e3ec13-2d0d-4447-a2fc-86c07e014924">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="visitas.jrdax"/>
+	<style name="Style1" fontName="DejaVu Sans" fontSize="10.0"/>
+	<query language="csv"><![CDATA[]]></query>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="canal" class="java.lang.String"/>
+	<field name="visitas" class="java.lang.Integer"/>
+	<field name="pedidos" class="java.lang.Integer"/>
+	<sortField name="canal"/>
+	<sortField name="fecha"/>
+	<variable name="visitas_canal" resetType="Group" calculation="Sum" resetGroup="canal" class="java.lang.Integer">
+		<expression><![CDATA[$F{visitas}]]></expression>
+	</variable>
+	<variable name="pedidos_canal" resetType="Group" calculation="Sum" resetGroup="canal" class="java.lang.Integer">
+		<expression><![CDATA[$F{pedidos}]]></expression>
+	</variable>
+	<variable name="total_visitas" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{visitas}]]></expression>
+	</variable>
+	<variable name="total_pedidos" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{pedidos}]]></expression>
+	</variable>
+	<group name="canal" minHeightToStartNewPage="32" resetPageNumber="true">
+		<expression><![CDATA[$F{canal}]]></expression>
+		<groupHeader>
+			<band height="55">
+				<element kind="textField" uuid="69d8e9e7-5e38-4e4a-8c68-45b0090bc9e0" mode="Opaque" x="0" y="6" width="555" height="20" backcolor="#EEF7EF" fontSize="12.0" bold="true">
+					<expression><![CDATA["Canal: " + $F{canal}]]></expression>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="85">
+				<element kind="textField" uuid="d4215955-bf9c-4bb4-abf0-dd40228ec3cc" x="0" y="6" width="250" height="18" bold="true">
+					<expression><![CDATA["Subtotal " + $F{canal}]]></expression>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+				<element kind="textField" uuid="d903cc8c-5261-4ee3-a4e9-506369493df8" x="250" y="6" width="150" height="18" pattern="#,##0" bold="true" hTextAlign="Right">
+					<expression><![CDATA[$V{visitas_canal}]]></expression>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+				<element kind="textField" uuid="e603dd9a-1de3-436d-9ac9-c066abfcfab0" x="400" y="6" width="155" height="18" pattern="#,##0" bold="true" hTextAlign="Right">
+					<expression><![CDATA[$V{pedidos_canal}]]></expression>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="88" splitType="Stretch">
+		<element kind="staticText" uuid="cc65efa4-b7b7-40e4-82e0-8d4ae75584c2" x="0" y="8" width="555" height="32" fontSize="20.0" bold="true">
+			<text><![CDATA[Visitas de la web en 2026]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="031607f8-adc7-4bb8-866f-67568e089ddd" x="0" y="38" width="555" height="16" forecolor="#666666">
+			<text><![CDATA[Visitas y pedidos de cada canal, mes a mes]]></text>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<pageHeader splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageHeader>
+	<columnHeader height="24" splitType="Stretch">
+		<element kind="staticText" uuid="d2deebf9-24c8-4ef7-a777-4b6f07fc035b" mode="Opaque" x="0" y="2" width="141" height="20" backcolor="#DDEFE0" fontSize="10.0" bold="true">
+			<text><![CDATA[fecha]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cbb10cdf-337d-439e-bab2-e30f3cad6a6a"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="staticText" uuid="62f135f8-ffc9-471c-b3c0-39883d25cfef" mode="Opaque" x="141" y="2" width="138" height="20" backcolor="#DDEFE0" fontSize="10.0" bold="true">
+			<text><![CDATA[visitas]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2af5fb77-15b3-4003-96ec-a4fc3d994998"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="staticText" uuid="59040233-dc9e-45a3-a483-e30a00c53963" mode="Opaque" x="279" y="2" width="138" height="20" backcolor="#DDEFE0" fontSize="10.0" bold="true">
+			<text><![CDATA[pedidos]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f2bf0f8b-a910-4d7f-acf6-d1f6ae977cda"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<element kind="textField" uuid="18ec5af0-1fef-4897-8d1d-199e25b415d5" x="0" y="0" width="141" height="18" pattern="MMMM yyyy">
+				<expression><![CDATA[$F{fecha}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cbb10cdf-337d-439e-bab2-e30f3cad6a6a"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="26cb2077-7a36-4891-8bad-f8424479d1ad" x="141" y="0" width="138" height="18" pattern="#,##0">
+				<expression><![CDATA[$F{visitas}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2af5fb77-15b3-4003-96ec-a4fc3d994998"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="2202c838-872e-4d2e-bb3b-2acb27924d79" x="279" y="0" width="138" height="18" pattern="#,##0">
+				<expression><![CDATA[$F{pedidos}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f2bf0f8b-a910-4d7f-acf6-d1f6ae977cda"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<columnFooter splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnFooter>
+	<pageFooter height="38" splitType="Stretch">
+		<element kind="textField" uuid="af76ce41-89d1-47e7-8091-d4fbb6090878" x="355" y="4" width="200" height="16" fontSize="9.0" evaluationTime="Master" hTextAlign="Right">
+			<expression><![CDATA["Página " + $V{MASTER_CURRENT_PAGE} + " de " + $V{MASTER_TOTAL_PAGES}]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+	<summary height="54" splitType="Stretch">
+		<element kind="textField" uuid="ceb04e34-c951-4472-ab01-6ea3f331a6a8" x="0" y="10" width="250" height="22" fontSize="12.0" bold="true">
+			<expression><![CDATA["Total"]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="0de6c131-7f2e-42e3-b4e7-d20511bff0f4" x="250" y="10" width="150" height="22" fontSize="12.0" pattern=" #,##0" bold="true" hTextAlign="Right">
+			<expression><![CDATA[$V{total_visitas}]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="cb562c18-b7f8-4508-8a42-b77132bcccb8" x="400" y="10" width="155" height="22" pattern="#,##0" bold="true" hTextAlign="Right">
+			<expression><![CDATA[$V{total_pedidos}]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+</jasperReport>

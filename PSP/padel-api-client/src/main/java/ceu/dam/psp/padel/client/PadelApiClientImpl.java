@@ -33,7 +33,7 @@ public class PadelApiClientImpl  implements PadelApiClient{
 	@Override
 	public List<JugadorResponseDto> buscarJugadores(String nivel, int edadMin, int edadMax)
 			throws ApiConexionException, PadelNotFoundException {
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/jugadores/buscar?nivel={nivel}&&edadMin={edadMin}&&edadMax={edadMax}")).header("API-KEY",DigestUtils.sha512Hex(apiKey)).GET().build();
+		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/jugadores/buscar?nivel="+nivel+"&&edadMin="+edadMin+"&&edadMax="+edadMax)).header("API-KEY",DigestUtils.sha512Hex(apiKey)).GET().build();
 		try {
 			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
 			System.out.println("Codigo respuesta :"+response.statusCode());
@@ -56,12 +56,12 @@ public class PadelApiClientImpl  implements PadelApiClient{
 	public String crearPartidoDobles(Long idOrganizador, Integer hora)
 			throws ApiConexionException, PadelNotFoundException, PadelInvalidDataException {
 			
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/jugadores/{idOrganizador}/partidos?hora={hora}&&individuales=False")).header("API-KEY",DigestUtils.sha512Hex(apiKey)).POST(null).build();
+		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/jugadores/"+idOrganizador+"/partidos?hora="+hora+"&&individuales=False")).header("API-KEY",DigestUtils.sha512Hex(apiKey)).POST(null).build();
 		try {
 			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
 			System.out.println("Codigo respuesta :"+response.statusCode());
 			if (response.statusCode()==200) {
-				 return new ObjectMapper().readValue(response.body(), String.class);
+				 return response.body();
 			}
 			else if (response.statusCode()==400) {
 				throw new PadelInvalidDataException("Los datos no son correctos");
@@ -81,7 +81,7 @@ public class PadelApiClientImpl  implements PadelApiClient{
 	@Override
 	public List<JugadorResponseDto> addJugador(String codigoPartido, Long idJugador)
 			throws ApiConexionException, PadelNotFoundException, PadelInvalidDataException {
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/api/partidos/{codigoPartido/jugadores/{idJugador}")).header("API-KEY",DigestUtils.sha512Hex(apiKey)).PUT(null).build();
+		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/api/partidos/"+codigoPartido+"/jugadores/"+idJugador)).header("API-KEY",DigestUtils.sha512Hex(apiKey)).PUT(null).build();
 		try {
 			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
 			System.out.println("Codigo respuesta :"+response.statusCode());

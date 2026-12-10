@@ -1,0 +1,110 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="prestamos_por_sede" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3be6e08d-2e69-45ec-a197-3f73cd5c2d52">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="prestamos.jrdax"/>
+	<style name="Style1" fontName="DejaVu Sans"/>
+	<query language="csv"><![CDATA[]]></query>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="sede" class="java.lang.String"/>
+	<field name="genero" class="java.lang.String"/>
+	<field name="tipo_socio" class="java.lang.String"/>
+	<field name="dias_prestado" class="java.lang.Integer"/>
+	<sortField name="fecha"/>
+	<variable name="prestamos_sede" resetType="Group" calculation="Count" resetGroup="sede" class="java.lang.Integer">
+		<expression><![CDATA[$F{fecha}]]></expression>
+	</variable>
+	<variable name="dias_sede" resetType="Group" calculation="Sum" resetGroup="sede" class="java.lang.Integer">
+		<expression><![CDATA[$F{dias_prestado}]]></expression>
+	</variable>
+	<variable name="total_prestados" resetType="Group" calculation="Count" resetGroup="sede" class="java.lang.Integer">
+		<expression><![CDATA[$F{fecha}]]></expression>
+	</variable>
+	<variable name="total_dias" resetType="Group" calculation="Sum" resetGroup="sede" class="java.lang.Integer">
+		<expression><![CDATA[$F{dias_prestado}]]></expression>
+	</variable>
+	<group name="sede">
+		<expression><![CDATA[$F{sede}]]></expression>
+		<groupHeader>
+			<band height="40">
+				<element kind="textField" uuid="d1df6123-0aee-4336-ae8a-ac2a9ba11a9b" x="0" y="0" width="544" height="25">
+					<expression><![CDATA["Sede: " + $F{sede}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="63">
+				<element kind="textField" uuid="0056e2cb-afac-4456-9c34-0fbb2c519f4e" x="0" y="0" width="554" height="30">
+					<expression><![CDATA["Subtotal " + $F{sede} + ": " + $V{prestamos_sede} + " préstamos, " + $V{dias_sede} + " días de préstamo"]]></expression>
+				</element>
+				<element kind="textField" uuid="1d2c9d75-e712-4961-ba2b-614b556a5f6e" x="0" y="34" width="565" height="29">
+					<expression><![CDATA["Total de la red: " + $V{total_prestados} + " préstamos, " + $V{total_dias} + " días de préstamo"]]></expression>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="85" splitType="Stretch">
+		<element kind="staticText" uuid="5b06c610-eb1d-4375-bdd7-4dbbeda2e49f" x="0" y="8" width="555" height="30" fontName="DejaVu Sans" fontSize="20.0" bold="true">
+			<text><![CDATA[Prestamos de la biblioteca en 2026]]></text>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="staticText" uuid="5b9b7fea-14cb-44d3-a242-b5e2a035271b" x="0" y="38" width="555" height="21" forecolor="#666666">
+			<text><![CDATA[Listado por sedes con subtotales y total general.]]></text>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="1807d8a2-58d8-426a-9871-57d3c719150f" mode="Opaque" x="0" y="0" width="141" height="30" backcolor="#DDE6F5" fontSize="12.0" bold="true">
+			<text><![CDATA[Fecha]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a5b5f1b4-dc35-48aa-a564-3cf359889105"/>
+		</element>
+		<element kind="staticText" uuid="24943ac5-1fb6-484f-b28f-cff7babc7bd2" mode="Opaque" x="100" y="0" width="150" height="30" backcolor="#DDE6F5" fontSize="12.0" bold="true">
+			<text><![CDATA[Género]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f5fbf435-f30d-48f7-a3f7-c5e2c1e5b7e1"/>
+		</element>
+		<element kind="staticText" uuid="b10158bd-059f-4fa2-9e29-48d652ef602c" mode="Opaque" x="250" y="0" width="167" height="30" backcolor="#DDE6F5" fontSize="12.0" bold="true">
+			<text><![CDATA[Tipo de socios]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b06d3d81-7ab5-4ce8-972e-5b54e357ee2e"/>
+		</element>
+		<element kind="staticText" uuid="50cfe201-dbb9-4452-9e6c-f1422150f16d" mode="Opaque" x="400" y="0" width="148" height="30" backcolor="#DDE6F5" fontSize="12.0" bold="true">
+			<text><![CDATA[Dias prestados]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bdb7587f-a046-4e70-99d4-7c600729b53b"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<element kind="textField" uuid="3105b3e8-add0-4fd5-9426-37316c81c8be" x="0" y="0" width="100" height="18" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$F{fecha}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a5b5f1b4-dc35-48aa-a564-3cf359889105"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="a8f33da0-a3a5-4b7a-864a-7709716c5ad2" x="100" y="0" width="150" height="18">
+				<expression><![CDATA[$F{genero}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f5fbf435-f30d-48f7-a3f7-c5e2c1e5b7e1"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="45bb3a5c-71f2-47d9-8df9-768bfd83fdfb" x="250" y="0" width="150" height="18">
+				<expression><![CDATA[$F{tipo_socio}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b06d3d81-7ab5-4ce8-972e-5b54e357ee2e"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="08fcafb5-a95b-456c-ae19-7676fd79f2bc" x="400" y="0" width="155" height="18" hTextAlign="Right">
+				<expression><![CDATA[$F{dias_prestado}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bdb7587f-a046-4e70-99d4-7c600729b53b"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="49" splitType="Stretch"/>
+</jasperReport>

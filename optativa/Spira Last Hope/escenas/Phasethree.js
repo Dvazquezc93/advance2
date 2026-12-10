@@ -174,7 +174,14 @@ export class PhaseThree extends Phaser.Scene {
             this.scoreboard.incrementPoint(100);
             this.sinhAttacks.clear(true, true);
             this.stopMusic();
-            this.scene.start('phasefour');
+            this.scene.start('loadingboss', {
+                target: 'phasefour',
+                level: 'NIVEL 4',
+                boss: 'JECHT',
+                description: 'El jefe supremo empuña sus espadas contra el equipo.',
+                texture: 'loading_jecht',
+                path: 'images/jetch.png'
+            });
         }
     }
 

@@ -1,0 +1,15 @@
+GET http://localhost:3000/api/cursos
+###
+GET http://localhost:3000/api/cursos/id/2
+###
+POST  http://localhost:3000/api/cursos/
+Content-Type:  application/json
+
+{
+    "id": 8,
+  "categoria": "LENGUAJE",
+  "titulo": "HTML",
+  "lenguaje_tema": "HTML",
+  "vistas": 13553,
+  "nivel": "intermedio"
+}

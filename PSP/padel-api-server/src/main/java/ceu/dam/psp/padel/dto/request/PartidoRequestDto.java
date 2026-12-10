@@ -11,6 +11,7 @@ import lombok.Data;
 public class PartidoRequestDto {
 	@FutureOrPresent
 	private LocalDate fecha;
+	@NotNull
 	@Min(8)
 	@Max(22)
 	private Integer hora;

@@ -60,9 +60,8 @@ public class PadelController {
 	}
 	@PostMapping("/jugadores/{idOrganizador}/partidos")
 	public String crearPartido(@Valid @RequestBody PartidoRequestDto partido, @PathVariable Long idOrganizador) throws PadelNotFoundException {
-			if (service.consultarJugador(idOrganizador)==null) {
-				throw new PadelNotFoundException("Ese jugador no existe");
-			}
+			Jugador j=service.consultarJugador(idOrganizador);
+			
 			if (partido.getFecha().equals(null)) {
 				partido.setFecha(LocalDate.now());
 			}
@@ -73,13 +72,8 @@ public class PadelController {
 	public List<JugadorResponseDto> addJugador(@PathVariable Long idJugador, @PathVariable String codigo) throws PadelNotFoundException, PadelInvalidException {
 		Partido p =service.consultarPartido(codigo);
 		Jugador j = service.consultarJugador(idJugador);
-		if (p ==null) {
-			throw new PadelNotFoundException("El partido no existe");
-		}
-		if (j==null) {
-			throw new PadelNotFoundException("El jugador no existe");
-		}
-		if (p.getJugadores().contains(j)) {
+
+		if (p.getJugadores().stream().filter(ju->ju.getId()==idJugador).toList().size()==1) {
 			throw new PadelInvalidException("El jugador ya esta en ese partido");
 		}
 		 if ((p.getIndividuales() && p.getJugadores().size()==2)||(!p.getIndividuales() && p.getJugadores().size()==4)) {

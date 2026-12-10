@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<csvDataAdapter class="net.sf.jasperreports.data.csv.CsvDataAdapterImpl">
+	<name>Visitas web</name>
+	<dataFile type="repositoryDataLocation">
+		<location>C:\Users\daniel.vazquez1\Documents\GitHub\advance2\interfaz\tema5\Jasper\datos\visitas-web-2026.csv</location>
+	</dataFile>
+	<recordDelimiter>
+</recordDelimiter>
+	<fieldDelimiter>,</fieldDelimiter>
+	<useFirstRowAsHeader>true</useFirstRowAsHeader>
+	<locale>es_ES</locale>
+	<timeZone>Europe/Madrid</timeZone>
+	<datePattern>yyyy-MM-dd</datePattern>
+	<queryExecuterMode>false</queryExecuterMode>
+	<columnNames>fecha</columnNames>
+	<columnNames>canal</columnNames>
+	<columnNames>visitas</columnNames>
+	<columnNames>pedidos</columnNames>
+</csvDataAdapter>

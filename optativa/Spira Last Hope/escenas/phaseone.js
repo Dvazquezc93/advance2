@@ -171,7 +171,14 @@ export class PhaseOne extends Phaser.Scene {
         if (this.animaHp <= 0) {
             this.scoreboard.incrementPoint(100);
             this.stopMusic();
-            this.scene.start('phasetwo');
+            this.scene.start('loadingboss', {
+                target: 'phasetwo',
+                level: 'NIVEL 2',
+                boss: 'SEYMOUR',
+                description: 'El enviado de Macalania domina la energía y el rayo.',
+                texture: 'loading_seymour',
+                path: 'images/seymour.png'
+            });
         }
     }
 

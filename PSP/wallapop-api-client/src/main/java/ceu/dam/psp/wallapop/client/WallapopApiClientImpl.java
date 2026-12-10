@@ -31,7 +31,7 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 		us.setIdentificador(identificador);
 		us.setContraseña(password);
 		String json = new ObjectMapper().writeValueAsString(us);
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/login")).header("API-Key",apiKey).POST(BodyPublishers.ofString(json)).build();
+		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/login")).header("Content-Type", "application/json").header("API-KEY",apiKey).POST(BodyPublishers.ofString(json)).build();
 		try {
 			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
 			System.out.println("Codigo respuesta :"+response.statusCode());
@@ -40,6 +40,8 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 			}
 			else if (response.statusCode()==400) {
 				throw new NoAutorizadoException("El usuario o contraseña son incorrectos");
+			}else {
+				throw new ApiConexionException("Error  no controlado: "+response.statusCode());
 			}
 			
 			
@@ -47,12 +49,12 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 			e.printStackTrace();
 			throw new ApiConexionException("Error creando en  Api Wallapop",e);
 		}
-		return null;
+		
 	}
 
 	@Override
 	public Articulo consultarArticulo(Long codigoArticulo) throws NoExisteException, ApiConexionException {
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/articulos")).header("API-Key",apiKey).GET().build();
+		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/articulos/"+codigoArticulo)).header("API-KEY",apiKey).GET().build();
 		try {
 			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
 			System.out.println("Codigo respuesta :"+response.statusCode());
@@ -61,6 +63,8 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 			}
 			else if (response.statusCode()==400) {
 				throw new NoExisteException("El articulo no existe ");
+			}else {
+				throw new ApiConexionException("Error  no controlado: "+response.statusCode());
 			}
 			
 			
@@ -68,7 +72,6 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 			e.printStackTrace();
 			throw new ApiConexionException("Error consultando en  Api Wallapop",e);
 		}
-		return null;
 	}
 
 }

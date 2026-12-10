@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selectores CSS · Biblioteca Municipal</title>
+    <style>
+        /* 1.  Cambia el color de fondo del body a un tono crema claro (oldlace) */
+        body {
+            background-color: oldlace;
+        }
+
+        /* 2.  Cambia el color del h1 a granate (maroon) y su tamaño a 36px */
+        h1 {
+            color: maroon;
+            font-size: 36px;
+        }
+
+        /* 3.  Pon en cursiva el párrafo que es hijo DIRECTO del header */
+        header > p {
+            font-style: italic;
+        }
+
+        /* 4.  Quita el subrayado a los enlaces del nav */
+        nav a {
+            text-decoration: none;
+        }
+
+        /* 5.  Cambia el color de fondo de las filas IMPARES del cuerpo de la tabla a amarillo claro (lemonchiffon) */
+        tbody tr:nth-child(odd) {
+            background-color: lemonchiffon;
+        }
+
+        /* 6.  Pon en negrita el PRIMER párrafo de la primera sección */
+        section:first-of-type > p:first-of-type {
+            font-weight: bold;
+        }
+
+        /* 7.  Subraya el ÚLTIMO elemento de la lista sin ordenar (ul) */
+        ul li:last-child {
+            text-decoration: underline;
+        }
+
+        /* 8.  Pon un borde azul de 2px (royalblue) al campo de correo cuando recibe el FOCO */
+        #correo:focus {
+            border: 2px solid royalblue;
+        }
+
+        /* 9.  Muestra «✎ » como contenido generado ANTES de cada h3 (pseudoelemento) */
+        h3::before {
+            content: "✎ ";
+        }
+
+        /* 10. Cambia el color de los enlaces a naranja oscuro (darkorange) al PASAR EL RATÓN */
+        a:hover {
+            color: darkorange;
+        }
+
+        /* 11. Cambia a gris (slategray) el párrafo que va INMEDIATAMENTE DESPUÉS de cada h3 */
+        h3 + p {
+            color: slategray;
+        }
+
+        /* 12. Pon en gris claro (darkgray) todos los elementos de la lista ordenada (ol) menos el primero (selector hermano general) */
+        ol li + li {
+            color: darkgray;
+        }
+
+        /* 13. Pon un borde discontinuo al campo cuyo texto de ejemplo (placeholder) contiene la palabra «libro» */
+        input[placeholder*="libro"] {
+            border-style: dashed;
+        }
+
+        /* 14. Pon en negrita los elementos de la lista sin ordenar que NO sean el último */
+        ul li:not(:last-child) {
+            font-weight: bold;
+        }
+
+        /* 15. Cambia el color de fondo de la SEGUNDA celda de cada fila del cuerpo de la tabla (lightcyan) */
+        tbody td:nth-child(2) {
+            background-color: lightcyan;
+        }
+
+        /* 16. Muestra « ¡Te esperamos!» como contenido generado DESPUÉS del último párrafo del footer */
+        footer p:last-child::after {
+            content: " ¡Te esperamos!";
+        }
+
+        /* 17. Pon en cursiva las etiquetas (label) que van justo después de una casilla (checkbox) */
+        input[type="checkbox"] + label {
+            font-style: italic;
+        }
+
+        /* 18. Cambia el color de fondo de la ÚLTIMA sección del documento (whitesmoke) */
+        section:last-of-type {
+            background-color: whitesmoke;
+        }
+
+        /* 19. Aplica el mismo color granate (maroon) a los h2, los h3 y el título de la tabla (caption) a la vez (selector múltiple) */
+        h2,
+        h3,
+        caption {
+            color: maroon;
+        }
+
+        /* 20. Pon en verde (green) y en negrita la etiqueta de la casilla que esté MARCADA (selector adyacente y :checked) */
+        input[type="checkbox"]:checked + label {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <h1>Biblioteca Municipal</h1>
+        <p>Abierta de lunes a sábado, de 9:00 a 21:00</p>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="actividades.html">Actividades</a>
+            <a href="mailto:biblioteca@ayuntamiento.example">Contacto</a>
+        </nav>
+        <input type="search" placeholder="busca un libro...">
+    </header>
+
+    <!-- Quiénes somos -->
+    <section>
+        <h2>Quiénes somos</h2>
+        <p>Somos la biblioteca pública del barrio desde 1985.</p>
+        <p>Tenemos más de 40.000 libros, revistas y películas.</p>
+        <p>El carné es gratuito para todas las personas empadronadas.</p>
+    </section>
+
+    <!-- Novedades -->
+    <section>
+        <h2>Novedades del mes</h2>
+        <h3>Novela</h3>
+        <p>Diez títulos recién llegados de autoras y autores andaluces.</p>
+        <h3>Ensayo</h3>
+        <p>Historia, ciencia y filosofía para todos los públicos.</p>
+        <h3>Cómic</h3>
+        <p>Una sección nueva con más de doscientos volúmenes.</p>
+    </section>
+
+    <!-- Servicios -->
+    <section>
+        <h2>Servicios</h2>
+        <p>Todo lo que puedes hacer en la biblioteca sin pagar nada.</p>
+        <ul>
+            <li>Préstamo de libros</li>
+            <li>Sala de estudio</li>
+            <li>Wifi gratuito</li>
+            <li>Club de lectura</li>
+        </ul>
+        <ol>
+            <li>Hazte el carné</li>
+            <li>Elige tu libro</li>
+            <li>Llévatelo quince días</li>
+        </ol>
+    </section>
+
+    <!-- Tabla de préstamos -->
+    <section>
+        <h2>Préstamos de la semana</h2>
+        <table border="1">
+            <caption>Libros más prestados</caption>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Préstamos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>El infinito en un junco</td>
+                    <td>Irene Vallejo</td>
+                    <td>18</td>
+                </tr>
+                <tr>
+                    <td>Patria</td>
+                    <td>Fernando Aramburu</td>
+                    <td>14</td>
+                </tr>
+                <tr>
+                    <td>La sombra del viento</td>
+                    <td>Carlos Ruiz Zafón</td>
+                    <td>12</td>
+                </tr>
+                <tr>
+                    <td>Nada</td>
+                    <td>Carmen Laforet</td>
+                    <td>9</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Formulario -->
+    <section>
+        <h2>Hazte socio</h2>
+        <p>Rellena tus datos y te avisaremos cuando tu carné esté listo.</p>
+        <form>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" placeholder="Tu nombre completo"><br><br>
+
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="correo" placeholder="correo@ejemplo.com"><br><br>
+
+            <label>Te interesa:</label><br>
+            <input type="checkbox" id="novela">
+            <label for="novela">Novela</label><br>
+
+            <input type="checkbox" id="ensayo">
+            <label for="ensayo">Ensayo</label><br>
+
+            <input type="checkbox" id="comic">
+            <label for="comic">Cómic</label><br><br>
+
+            <input type="submit" value="Enviar">
+        </form>
+    </section>
+
+    <!-- Pie -->
+    <footer>
+        <p>© 2026 Biblioteca Municipal. Todos los derechos reservados.</p>
+        <p>Síguenos en <a href="https://instagram.com">Instagram</a>.</p>
+    </footer>
+
+</body>
+</html>
