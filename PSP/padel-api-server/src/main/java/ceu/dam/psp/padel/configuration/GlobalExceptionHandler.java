@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<String> handle(MethodArgumentNotValidException e) {
-		return ResponseEntity.status(HttpStatus.NOT_FOUND.value())
+		return ResponseEntity.badRequest()
 				.body(e.getFieldError().getField() + " : " + e.getFieldError().getDefaultMessage());
 	}
 

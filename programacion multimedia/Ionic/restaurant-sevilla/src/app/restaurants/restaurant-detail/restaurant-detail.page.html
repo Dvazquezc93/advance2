@@ -17,7 +17,7 @@
     <!-- Imagen completa arriba -->
     <ion-row>
       <ion-col class="ion-no-padding">
-        <ion-img class="restaurant-img" [src]="restaurant.imageURL"></ion-img>
+        <ion-img class="restaurant-img" [src]="restaurant.imageURL" (ionError)="onImageError($event)"></ion-img>
       </ion-col>
     </ion-row>
 

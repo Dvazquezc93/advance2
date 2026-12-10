@@ -44,7 +44,7 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 			} 
 			if (response.statusCode() ==401) {
 				throw new NoAutorizadoException("El usuario o contraseña son incorrectos");
-			} 
+			}
 			return new ObjectMapper().readValue(response.body(), Usuario.class);
 		} catch (NoAutorizadoException e) {
 			throw e;
@@ -64,6 +64,8 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 				throw new ApiConexionException("Error en el servidor"+ response.body() ); 
 			} else if (response.statusCode() == 404) {
 				throw new NoExisteException("El articulo no existe ");
+			}else {
+				throw new ApiConexionException("Error  no controlado: "+response.statusCode());
 			}
 			return new ObjectMapper().readValue(response.body(), Articulo.class);
 
@@ -72,7 +74,6 @@ public class WallapopApiClientImpl implements WallapopApiClient {
 		} catch (Exception e) {
 			throw new ApiConexionException("Error al realizar la petición en  Api Wallapop", e);
 		}
-
 	}
 
 }

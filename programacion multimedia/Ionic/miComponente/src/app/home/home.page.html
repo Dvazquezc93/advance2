@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      <app-cabecera [nombre]="nombre" [apellidos] ="apellidos"></app-cabecera>
+      <app-cabecera [nombre]="nombre" [apellidos] ="apellidos" (propagar)="procesarPropagar2($event)"></app-cabecera>
       <app-cabecerastandalone></app-cabecerastandalone>
     </ion-title>
   </ion-toolbar>
@@ -10,12 +10,13 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large"></ion-title>
     </ion-toolbar>
   </ion-header>
 
   <div id="container">
-    <app-saluda *ngFor="let usuario of usuarios" [nombre]="usuario.nombre"></app-saluda>
+    <app-saluda *ngFor="let usuario of usuarios" [nombre]="usuario.nombre" (propagar)="procesarPropagar($event)"></app-saluda>
     <app-saluda [nombre]="nombre"></app-saluda>
+    <H1>{{propagar}}</H1>
   </div>
 </ion-content>

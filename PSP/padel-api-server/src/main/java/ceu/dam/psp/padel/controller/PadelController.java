@@ -61,6 +61,7 @@ public class PadelController {
 	}
 	@PostMapping("/jugadores/{idOrganizador}/partidos")
 	public String crearPartido(@Valid @RequestBody PartidoRequestDto partido, @PathVariable Long idOrganizador) throws PadelNotFoundException {
+			Jugador j=service.consultarJugador(idOrganizador);
 			if (partido.getFecha().equals(null)) {
 				partido.setFecha(LocalDate.now());
 			}
@@ -71,7 +72,6 @@ public class PadelController {
 	public List<JugadorResponseDto> addJugador(@PathVariable Long idJugador, @PathVariable String codigo) throws PadelNotFoundException, PadelInvalidException {
 		Partido p =service.consultarPartido(codigo);
 		Jugador j = service.consultarJugador(idJugador);
-	
 		if (!p.getJugadores().stream().filter(ju->ju.getId().equals(idJugador)).toList().isEmpty()) {
 			throw new PadelInvalidException("El jugador ya esta en ese partido");
 		}

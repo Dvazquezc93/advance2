@@ -12,6 +12,8 @@ import { AlertController } from '@ionic/angular/lazy';
   standalone: false,
 })
 export class RestaurantDetailPage implements OnInit {
+  readonly fallbackImageURL = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80';
+
   restaurant: restaurant = {
     id: '',
     nombre: '',
@@ -41,6 +43,14 @@ export class RestaurantDetailPage implements OnInit {
       this.restaurant = found;
     });
   }
+
+  onImageError(event: Event) {
+    const image = event.currentTarget as HTMLElement;
+    if (image.getAttribute('src') !== this.fallbackImageURL) {
+      image.setAttribute('src', this.fallbackImageURL);
+    }
+  }
+
 async deletePlace() {
   const element = await this.alertCtrl.create(
      {

@@ -11,6 +11,8 @@ import { RestaurantService } from './restaurant.service';
   standalone: false,
 })
 export class RestaurantPage implements OnInit {
+  readonly fallbackImageURL = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80';
+
   titulo = "Restaurantes de Sevilla";
   restaurants: restaurant[] = [];
   filteredRestaurants: restaurant[] = [];
@@ -64,6 +66,13 @@ export class RestaurantPage implements OnInit {
       this.filteredRestaurants = this.restaurants.filter(r =>
         r.nombre?.toLowerCase().includes(term)
       );
+    }
+  }
+
+  onImageError(event: Event) {
+    const image = event.currentTarget as HTMLElement;
+    if (image.getAttribute('src') !== this.fallbackImageURL) {
+      image.setAttribute('src', this.fallbackImageURL);
     }
   }
 

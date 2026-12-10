@@ -35,6 +35,10 @@ export class PhaseTwo extends Phaser.Scene {
         // Asegurar que la música se detenga al salir o cambiar de escena
         this.events.once('shutdown', () => {
             this.stopMusic();
+            if (this.attackTimer) {
+                this.attackTimer.remove();
+                this.attackTimer = null;
+            }
         });
 
         // Fondo de la fase 2 (Bosque de Macalania)
@@ -161,14 +165,11 @@ export class PhaseTwo extends Phaser.Scene {
 
         this.cameras.main.shake(250, 0.006);
 
-        const beamWidth = 750;
         const beamHeight = 160;
-        const beamCenterX = (this.seymour.x - 20) - (beamWidth / 2);
-
-        const beam = this.seymourAttacks.create(beamCenterX, beamY, 'ataqueseymour');
+        const beam = this.seymourAttacks.create(400, beamY, 'ataqueseymour');
         if (beam) {
-            beam.setDisplaySize(beamWidth, beamHeight);
-            beam.body.setSize(beam.width * 0.95, beam.height * 0.45, true);
+            beam.setDisplaySize(800, beamHeight);
+            beam.body.setSize(800, beamHeight * 0.55, true);
             beam.body.allowGravity = false;
             beam.body.immovable = true;
 
@@ -193,11 +194,20 @@ export class PhaseTwo extends Phaser.Scene {
                     });
                 }
 
-                this.isSeymourCharging = false;
-                if (this.seymourTween && this.seymour && this.seymour.active) {
-                    this.seymourTween.resume();
-                }
+                this.finishSeymourAttack();
             });
+        } else {
+            this.finishSeymourAttack();
+        }
+    }
+
+    finishSeymourAttack() {
+        this.isSeymourCharging = false;
+        if (this.seymour && this.seymour.active) {
+            this.seymour.clearTint();
+        }
+        if (this.seymourTween && this.seymour && this.seymour.active) {
+            this.seymourTween.resume();
         }
     }
 
@@ -234,7 +244,14 @@ export class PhaseTwo extends Phaser.Scene {
             this.scoreboard.incrementPoint(100);
             this.seymourAttacks.clear(true, true);
             this.stopMusic();
-            this.scene.start('phasethree');
+            this.scene.start('loadingboss', {
+                target: 'phasethree',
+                level: 'NIVEL 3',
+                boss: 'SINH',
+                description: 'La calamidad recorriendo las Ruinas de Zanarkand se aproxima.',
+                texture: 'loading_sinh',
+                path: 'images/sinh.png'
+            });
         }
     }
 

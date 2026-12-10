@@ -36,7 +36,7 @@
     <ion-item-sliding *ngFor="let restaurant of filteredRestaurants">
       <ion-item [routerLink]="['/restaurants', restaurant.id]" class="item-sevillano" button detail="true">
         <ion-avatar slot="start" class="avatar-sevillano">
-          <ion-img [src]="restaurant.imageURL"></ion-img>
+          <ion-img [src]="restaurant.imageURL" (ionError)="onImageError($event)"></ion-img>
         </ion-avatar>
         <ion-label>
           <h2 class="nombre-restaurante">{{restaurant.nombre}}</h2>

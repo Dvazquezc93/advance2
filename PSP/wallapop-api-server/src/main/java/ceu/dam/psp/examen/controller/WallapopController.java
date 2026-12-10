@@ -60,7 +60,7 @@ public class WallapopController {
 	}
 
 	@GetMapping("/usuarios/{identificador}")
-	public UsuarioResponseDto consultarUsuario(@Valid @PathVariable String identificador) throws NoExisteException {
+	public UsuarioResponseDto consultarUsuario(@PathVariable String identificador) throws NoExisteException {
 		Usuario u =service.consultarUsuario(identificador);
 		if (u==null) {
 			throw new NoExisteException("no existe ese usuario con ese identificador"+identificador);

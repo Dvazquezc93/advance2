@@ -9,9 +9,11 @@ public class FilterDto {
 	private String firstName;
 	private String lastName;
 	private String email;
-	private LocalDate dateOfBirth;
+	private Integer age;
 	private String program;
 	public Integer getEdad() {
 		return dateOfBirth.until(LocalDate.now()).getYears();
 	}
+
+	private String gender;
 }
