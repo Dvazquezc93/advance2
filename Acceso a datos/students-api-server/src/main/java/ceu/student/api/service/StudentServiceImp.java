@@ -24,7 +24,7 @@ public class StudentServiceImp implements StudentService {
 	@Override
 	public Student create(Student student) throws StudentDuplicateException {
 		if (repoS.findByDniOrEmail(student.getDni(), student.getEmail()).isEmpty()) {
-			student.setCreateAt(LocalDateTime.now());
+			student.setCreatedAt(LocalDateTime.now());
 			return repoS.save(student);
 		}
 		throw new StudentDuplicateException("Ese estudiante ya esta en la base de datos registrado");
@@ -46,7 +46,7 @@ public class StudentServiceImp implements StudentService {
 
 	@Override
 	public List<Student> findAll() throws StudentNotFoundException {
-		List<Student> students = repoS.findAllOrderByDniAsc();
+		List<Student> students = repoS.findAllByOrderByDniAsc();
 		if (students.isEmpty()) {
 			throw new StudentNotFoundException("No hay estudiantes en la base de datos");
 		}
@@ -55,7 +55,7 @@ public class StudentServiceImp implements StudentService {
 
 	@Override
 	public List<Student> findByAgeRange(Integer minAge, Integer maxAge) {
-		return repoS.findByDateOfBirthBetweenOrderByDateOfBirthAsc(LocalDate.now().minusYears(maxAge),
+		return repoS.findByDateOfBirthBetweenOrderByDateOfBirthDesc(LocalDate.now().minusYears(maxAge),
 				LocalDate.now().minusYears(minAge));
 	}
 

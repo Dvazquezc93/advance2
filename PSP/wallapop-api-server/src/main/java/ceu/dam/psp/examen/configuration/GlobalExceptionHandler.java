@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
 	}
 	@ExceptionHandler(exception = NoExisteException.class)
 	public ResponseEntity<String> handle(NoExisteException e){
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
 	}
 	
 	@ExceptionHandler(exception = Exception.class)

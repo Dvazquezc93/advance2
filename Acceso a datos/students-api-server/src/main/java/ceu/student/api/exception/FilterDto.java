@@ -11,5 +11,7 @@ public class FilterDto {
 	private String email;
 	private LocalDate dateOfBirth;
 	private String program;
-
+	public Integer getEdad() {
+		return dateOfBirth.until(LocalDate.now()).getYears();
+	}
 }

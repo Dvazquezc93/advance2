@@ -10,6 +10,6 @@ import java.time.LocalDate;
 
 public interface StudentRepository extends JpaRepository<Student, Long> {
 List<Student> findByDniOrEmail(String dni, String email);
-List<Student> findAllOrderByDniAsc();
-List<Student> findByDateOfBirthBetweenOrderByDateOfBirthAsc(LocalDate inicio,LocalDate fin);
+List<Student> findAllByOrderByDniAsc();
+List<Student> findByDateOfBirthBetweenOrderByDateOfBirthDesc(LocalDate inicio,LocalDate fin);
 }
