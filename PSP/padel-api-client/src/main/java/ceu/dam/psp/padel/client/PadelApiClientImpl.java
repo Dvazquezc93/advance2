@@ -1,4 +1,5 @@
 package ceu.dam.psp.padel.client;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -13,95 +14,116 @@ import java.util.List;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import ceu.dam.psp.padel.dto.JugadorResponseDto;
+import ceu.dam.psp.padel.dto.PartidoRequestDto;
 import ceu.dam.psp.padel.exceptions.ApiConexionException;
 import ceu.dam.psp.padel.exceptions.PadelInvalidDataException;
 import ceu.dam.psp.padel.exceptions.PadelNotFoundException;
 import tools.jackson.databind.ObjectMapper;
 
+public class PadelApiClientImpl implements PadelApiClient {
+	private static String url = "http://localhost:8080/api";
+	private String apiKey;
+	private HttpClient httpClient;
 
-public class PadelApiClientImpl  implements PadelApiClient{
-	private String url;
-    private String apiKey;
-    private HttpClient httpClient;
-
-    public PadelApiClientImpl(String apiKey) {
-        this.apiKey = apiKey; // Este apiKey está sin cifrar
-        this.url ="http://localhost:8080/api";
-        this.httpClient = HttpClient.newHttpClient();
-    }
+	public PadelApiClientImpl(String apiKey) {
+		this.apiKey = apiKey; // Este apiKey está sin cifrar
+		this.httpClient = HttpClient.newHttpClient();
+	}
 
 	@Override
 	public List<JugadorResponseDto> buscarJugadores(String nivel, int edadMin, int edadMax)
 			throws ApiConexionException, PadelNotFoundException {
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/jugadores/buscar?nivel="+nivel+"&&edadMin="+edadMin+"&&edadMax="+edadMax)).header("API-KEY",DigestUtils.sha512Hex(apiKey)).GET().build();
 		try {
-			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
-			System.out.println("Codigo respuesta :"+response.statusCode());
-			if (response.statusCode()==200) {
-				List<JugadorResponseDto> j= Arrays.asList(new ObjectMapper().readValue(response.body(), JugadorResponseDto[].class));
-				if (j.isEmpty()) {
-					throw new PadelNotFoundException("No se ha encontrado ningun jugador");
-				}
-				return j;
+			HttpRequest request = HttpRequest
+					.newBuilder(URI.create(
+							url + "/jugadores/buscar?nivel=" + nivel + "&&edadMin=" + edadMin + "&&edadMax=" + edadMax))
+					.header("API-KEY", DigestUtils.sha512Hex(apiKey)).GET().build();
+
+			HttpResponse<String> response = httpClient.send(request, BodyHandlers.ofString());
+			System.out.println("Codigo respuesta :" + response.statusCode());
+			if (response.statusCode() == 401) {
+				throw new ApiConexionException("Fallo de seguridad con la api");
 			}
-			
-		} catch (IOException |InterruptedException e) {
-			e.printStackTrace();
-			throw new ApiConexionException("Error consultando Api padel",e);
+			if (response.statusCode() == 404) {
+				throw new PadelNotFoundException(response.body());
+			}
+			if (response.statusCode() == 500) {
+				throw new ApiConexionException(response.body());
+			}
+			return Arrays.asList(new ObjectMapper().readValue(response.body(), JugadorResponseDto[].class));
+
+		} catch (PadelNotFoundException e) {
+			throw e;
+
+		} catch (Exception e) {
+			throw new ApiConexionException("Error consultando Api padel", e);
 		}
-		return null;
 	}
 
 	@Override
 	public String crearPartidoDobles(Long idOrganizador, Integer hora)
 			throws ApiConexionException, PadelNotFoundException, PadelInvalidDataException {
-			
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/jugadores/"+idOrganizador+"/partidos?hora="+hora+"&&individuales=False")).header("API-KEY",DigestUtils.sha512Hex(apiKey)).POST(null).build();
 		try {
-			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
-			System.out.println("Codigo respuesta :"+response.statusCode());
-			if (response.statusCode()==200) {
-				 return response.body();
+			PartidoRequestDto req = new PartidoRequestDto();
+			req.setHora(hora);
+			req.setIndividuales(false);
+			String json = new ObjectMapper().writeValueAsString(req);
+			HttpRequest request = HttpRequest.newBuilder(URI.create(url + "/jugadores/" + idOrganizador))
+					.header("Content-Type", "application/json").header("API-KEY", DigestUtils.sha512Hex(apiKey))
+					.POST(BodyPublishers.ofString(json)).build();
+
+			HttpResponse<String> response = httpClient.send(request, BodyHandlers.ofString());
+			System.out.println("Codigo respuesta :" + response.statusCode());
+			if (response.statusCode() == 401) {
+				throw new ApiConexionException("Fallo de seguridad con la api");
 			}
-			else if (response.statusCode()==400) {
-				throw new PadelInvalidDataException("Los datos no son correctos");
+			if (response.statusCode() == 400) {
+				throw new PadelInvalidDataException(response.body());
 			}
-			else if (response.statusCode()==404) {
-				throw new PadelNotFoundException("Ese jugador no existe");
+			if (response.statusCode() == 404) {
+				throw new PadelInvalidDataException(response.body());
 			}
-			
-		} catch (IOException |InterruptedException e) {
-			e.printStackTrace();
-			throw new ApiConexionException("Error creando en  Api padel",e);
+			if (response.statusCode() == 500) {
+				throw new PadelNotFoundException(response.body());
+			}
+			return response.body();
+		} catch (PadelNotFoundException | PadelInvalidDataException e) {
+			throw e;
+		} catch (Exception e) {
+			throw new ApiConexionException("Error consultando Api padel", e);
 		}
-		return null;
-	
+
 	}
 
 	@Override
 	public List<JugadorResponseDto> addJugador(String codigoPartido, Long idJugador)
 			throws ApiConexionException, PadelNotFoundException, PadelInvalidDataException {
-		HttpRequest request = HttpRequest.newBuilder(URI.create(url+"/api/partidos/"+codigoPartido+"/jugadores/"+idJugador)).header("API-KEY",DigestUtils.sha512Hex(apiKey)).PUT(null).build();
+		HttpRequest request = HttpRequest
+				.newBuilder(URI.create(url + "/partidos/" + codigoPartido + "/jugadores/" + idJugador))
+				.header("API-KEY", DigestUtils.sha512Hex(apiKey)).PUT(BodyPublishers.noBody()).build();
 		try {
-			HttpResponse<String> response =httpClient.send(request, BodyHandlers.ofString());
-			System.out.println("Codigo respuesta :"+response.statusCode());
-			if (response.statusCode()==200) {
-				 return Arrays.asList(new ObjectMapper().readValue(response.body(),JugadorResponseDto[].class ));
+			HttpResponse<String> response = httpClient.send(request, BodyHandlers.ofString());
+			System.out.println("Codigo respuesta :" + response.statusCode());
+			if (response.statusCode() == 401) {
+				throw new ApiConexionException("Fallo de seguridad con la api");
 			}
-			else if (response.statusCode()==400) {
-				throw new PadelInvalidDataException("El partido ya esta lleno o el jugador ya esta inscrito");
+			if (response.statusCode() == 400) {
+				throw new PadelInvalidDataException(response.body());
 			}
-			else if (response.statusCode()==404) {
-				throw new PadelNotFoundException("El partido o el jugador no existe");
+			if (response.statusCode() == 404) {
+				throw new PadelInvalidDataException(response.body());
 			}
-			
-		} catch (IOException |InterruptedException e) {
+			if (response.statusCode() == 500) {
+				throw new PadelNotFoundException(response.body());
+			}
+			return Arrays.asList(new ObjectMapper().readValue(response.body(), JugadorResponseDto[].class));
+		} catch (PadelNotFoundException | PadelInvalidDataException e) {
 			e.printStackTrace();
-			throw new ApiConexionException("Error creando en  Api padel",e);
+			throw new ApiConexionException("Error creando en  Api padel", e);
+		} catch (Exception e) {
+			throw new ApiConexionException("Error consultando Api padel", e);
 		}
-		return null;
-	
-	}
 
+	}
 
 }

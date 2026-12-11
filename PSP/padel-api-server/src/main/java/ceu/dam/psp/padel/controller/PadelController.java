@@ -31,6 +31,7 @@ import jakarta.validation.Valid;
 @SecurityRequirement(name = "Autor")
 public class PadelController {
 	@Autowired
+	
 	private PadelService service;
 
 	@GetMapping("/partidos")
@@ -61,7 +62,6 @@ public class PadelController {
 	@PostMapping("/jugadores/{idOrganizador}/partidos")
 	public String crearPartido(@Valid @RequestBody PartidoRequestDto partido, @PathVariable Long idOrganizador) throws PadelNotFoundException {
 			Jugador j=service.consultarJugador(idOrganizador);
-			
 			if (partido.getFecha().equals(null)) {
 				partido.setFecha(LocalDate.now());
 			}
@@ -72,8 +72,7 @@ public class PadelController {
 	public List<JugadorResponseDto> addJugador(@PathVariable Long idJugador, @PathVariable String codigo) throws PadelNotFoundException, PadelInvalidException {
 		Partido p =service.consultarPartido(codigo);
 		Jugador j = service.consultarJugador(idJugador);
-
-		if (p.getJugadores().stream().filter(ju->ju.getId()==idJugador).toList().size()==1) {
+		if (!p.getJugadores().stream().filter(ju->ju.getId().equals(idJugador)).toList().isEmpty()) {
 			throw new PadelInvalidException("El jugador ya esta en ese partido");
 		}
 		 if ((p.getIndividuales() && p.getJugadores().size()==2)||(!p.getIndividuales() && p.getJugadores().size()==4)) {
@@ -85,8 +84,9 @@ public class PadelController {
 		 return  ju.stream().map(jug-> new ModelMapper().map(jug, JugadorResponseDto.class)).toList();
 	}
 	@GetMapping("/jugadores/buscar")
-	public List<JugadorResponseDto> buscarJugadores(@RequestParam JugadorFiltro filtro) {
+	public List<JugadorResponseDto> buscarJugadores(@RequestParam( required = false) String nivel, @RequestParam( required = false) Integer edadMin, @RequestParam( required = false) Integer edadMax) {
 		// TODO Auto-generated method stub
+		JugadorFiltro filtro = new JugadorFiltro( nivel,edadMin,edadMax);
 		return service.buscarJugadores(filtro).stream().map( j -> new ModelMapper().map(j, JugadorResponseDto.class)).toList();
 	}
 

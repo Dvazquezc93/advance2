@@ -70,18 +70,18 @@ public class WallapopController {
 
 	@PostMapping("/articulos")
 	@Operation(summary = "Registrar nuevo articulo", description = "Crea un nuevo artículo en el service ")
-	public UsuarioResponseDto crearArticulo(@Valid @RequestBody CrearArticuloRequestDto articulo)
+	public ArticuloResponseDto crearArticulo(@Valid @RequestBody CrearArticuloRequestDto articulo)
 			throws NoExisteException {
 		Usuario user = service.consultarUsuario(articulo.getIdPropietario());
 		
 		articulo.setFechaPublicacion(LocalDate.now());
 		articulo.setEstado(1);
 		return new ModelMapper().map(service.crearArticulo(new ModelMapper().map(articulo, Articulo.class)),
-				UsuarioResponseDto.class);
+				ArticuloResponseDto.class);
 
 	}
 
-	@GetMapping("/usuarios/buscar")
+	@GetMapping("/articulos/buscar")
 	public List<ArticuloResponseDto> buscarArticulos(@RequestParam(required = false)String filtro,
 			@RequestParam(required = false) @DateTimeFormat(pattern = "dd-MM-yyyy") LocalDate filtroFechaAltaMinima) {
 		List<Articulo> art = service.buscarArticulos(filtro, filtro,

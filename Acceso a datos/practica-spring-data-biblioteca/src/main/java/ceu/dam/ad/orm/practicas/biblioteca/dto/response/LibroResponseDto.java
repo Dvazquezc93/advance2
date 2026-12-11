@@ -1,5 +1,8 @@
 package ceu.dam.ad.orm.practicas.biblioteca.dto.response;
 
+import lombok.Data;
+
+@Data
 public class LibroResponseDto {
 	private Long id;
 	private String isbn;

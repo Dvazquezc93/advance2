@@ -30,7 +30,6 @@ public class Student {
 		private String gender;
 		private String program;
 		private LocalDateTime createdAt;
-		
 		public Integer getAge() {
 			return dateOfBirth.until(LocalDate.now()).getYears();
 		}

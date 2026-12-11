@@ -18,7 +18,7 @@ public class Prestamo {
 	private Integer anio;
 	@Id
 	private Integer numPrestamo;
-	@ManyToOne
+	@ManyToOne()
 	@JoinColumn(name="dni_socio", nullable = false)
 	private Socio socio;
 	@ManyToOne()

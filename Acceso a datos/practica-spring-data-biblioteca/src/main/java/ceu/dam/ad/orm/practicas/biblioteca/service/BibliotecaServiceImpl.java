@@ -85,12 +85,13 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 		List<Prestamo> pl = s.getPrestamos().stream()
 				.filter((p) -> p.getLibro().equals(l) && p.getFechaDevolucion() == null).toList();
 
-		if (s.getCarnet() == null || s.getCarnet().getFechaCaducidad().isBefore(LocalDate.now()) || pActivos.size() >3
+		if (s.getCarnet() == null || s.getCarnet().getFechaCaducidad().isBefore(LocalDate.now()) || pActivos.size() >= 3
 				|| l.getEjemplaresDisponibles() == 0 || pActivosVencidos.size() > 0 || pl.size() > 0) {
 			throw new BibliotecaException("Error de negocio general");
 		}
 		Prestamo p = new Prestamo();
-
+		p.setSocio(s);
+		p.setLibro(l);
 		Prestamo pUltimo = repoP.findFirstByAnioOrderByNumPrestamoDesc(LocalDate.now().getYear()).orElse(null);
 		if (pUltimo == null) {
 			p.setNumPrestamo(1);
@@ -100,7 +101,6 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 		p.setAnio(LocalDate.now().getYear());
 		p.setFechaPrestamo(LocalDate.now());
 		l.setEjemplaresDisponibles(l.getEjemplaresDisponibles() - 1);
-		repoL.save(l);
 		return repoP.save(p);
 	}
 
@@ -123,10 +123,16 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 	@Override
 	public Carnet renovarCarnet(String dniSocio) throws NotFoundException, BibliotecaException {
 		Socio s = repoS.findById(dniSocio).orElseThrow(() -> new NotFoundException("No existe ese socio en la BBDD"));
+		List<Prestamo> pr = s.getPrestamos().stream().filter(
+				(p) -> p.getFechaPrestamo().plusDays(30).isBefore(LocalDate.now()) && p.getFechaDevolucion() == null)
+				.toList();
+		if (!pr.isEmpty()) {
+			throw new BibliotecaException("El socio tiene prestamos vencidos no puede renovar");
+		}
 		if (s.getCarnet() == null) {
 			throw new BibliotecaException("EL socio no tiene carnet");
 		}
-		if (s.getCarnet().getFechaCaducidad().isAfter(LocalDate.now())) {
+		if (s.getCarnet().getFechaCaducidad().isBefore(LocalDate.now())) {
 			s.getCarnet().setFechaCaducidad(LocalDate.now().plusYears(1));
 		} else {
 			s.getCarnet().setFechaCaducidad(s.getCarnet().getFechaCaducidad().plusYears(1));
