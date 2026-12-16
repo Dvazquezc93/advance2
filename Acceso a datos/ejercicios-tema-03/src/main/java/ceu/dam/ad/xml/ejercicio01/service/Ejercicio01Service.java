@@ -1,4 +1,4 @@
-package ceu.dam.ad.xml.ejercicio01;
+package ceu.dam.ad.xml.ejercicio01.service;
 
 import java.util.List;
 
