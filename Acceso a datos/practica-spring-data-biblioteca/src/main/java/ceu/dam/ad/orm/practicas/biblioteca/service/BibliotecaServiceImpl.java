@@ -22,23 +22,21 @@ import ceu.dam.ad.orm.practicas.biblioteca.repository.LibroRepository;
 import ceu.dam.ad.orm.practicas.biblioteca.repository.PrestamoRepository;
 import ceu.dam.ad.orm.practicas.biblioteca.repository.SocioRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class BibliotecaServiceImpl implements BibliotecaService {
 
-	@Autowired
-	private SocioRepository repoS;
-	@Autowired
-	private LibroRepository repoL;
-	@Autowired
-	private PrestamoRepository repoP;
-	@Autowired
-	private CarnetRepository repoC;
+	private final  SocioRepository repoS;
+	private final LibroRepository repoL;
+	private final PrestamoRepository repoP;
+	private final CarnetRepository repoC;
 
 	@Override
 	@Transactional
 	public Socio altaSocio(Socio socio) throws BibliotecaException {
-		if (repoS.findById(socio.getDni()).isPresent()) {
+		if (repoS.findByDniIgnoreCase(socio.getDni()).isPresent()) {
 			throw new BibliotecaException("ya existe ese socio con ese dni");
 		}
 		Carnet c = new Carnet();

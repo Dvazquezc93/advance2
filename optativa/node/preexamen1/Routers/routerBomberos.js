@@ -65,7 +65,7 @@ routerBomberos.get('/cuartel/:cuartel/orden',(req,res)=>{
     if(ordenar.toUpperCase() =='EDAD_ASC'){
         return res.send(JSON.stringify(resultados.sort((a,b)=> a.edad - b.edad)))
     }
-    else if(ordenar,toUpperCase() =='EDAD_DESC'){
+    else if(ordenar.toUpperCase() =='EDAD_DESC'){
         return res.send(JSON.stringify(resultados.sort((a,b)=>b.edad - a.edad)))
     }
     else{
@@ -86,7 +86,7 @@ routerBomberos.get('/cuartel/:cuartel/estado/:estado',(req,res)=>{
    
     const cuartel = req.params.cuartel
     const estado = req.params.estado
-    if(estado.toUpperCase()=="BAJA"||estado.toUpperCase()=="ACTIVO"){
+    if(!estado.toUpperCase()=="BAJA"||!estado.toUpperCase()=="ACTIVO"){
     return res.status(400).send("ese estado es erroneo "+estado)
     }
     const resultados = bomberos.filter(bomberos => bomberos.cuartel.toUpperCase() == cuartel.toUpperCase() &&bomberos.estado.toUpperCase() ==estado.toUpperCase())
@@ -100,7 +100,7 @@ routerBomberos.get('/cuartel/:cuartel/estado/:estado',(req,res)=>{
 
 /**
  *
-GET /api/bomberos/cuartel/rango/:rango
+    GET /api/bomberos/cuartel/rango/:rango
  * devuelve los bomberos que estan en ese rango llamado por parametros 
  *  
  */
@@ -137,26 +137,123 @@ routerBomberos.get('/especializacion',(req,res)=>{
     // Devuelve los cursos que coinciden con el tema.
     res.send(JSON.stringify(resultados))
 })
+/**
+ *
+GET /api/bomberos/especialización/:anios
+ * devuelve los bomberos con ese año de servicio llamado por query
+ *  
+ */
 
-
-routerBomberos.get('/especializacion',(req,res)=>{
+routerBomberos.get('/experiencia',(req,res)=>{
    
     const anios = req.query.anios
 
-    if(anios!==Number){
-    return res.status(400).send("No se ha enviado tipo")
+    if(!anios||isNaN(Number(anios))){
+    return res.status(400).send("No se ha enviado el numero del año " +anios)
     }
     const resultados = bomberos.filter(bomberos => bomberos.anios_servicio == parseInt(anios))
    
     if(resultados.length==0){
-        return res.status(404).send("no se encontraron bomberos con ese tipo "+tipo)
+        return res.status(404).send("no se encontraron bomberos con ese anio "+anios)
     }
     // Devuelve los cursos que coinciden con el tema.
     res.send(JSON.stringify(resultados))
 })
+/**
+ *
+    GET /api/bomberos/id/:id/turnos
+ * devuelve el turno del bombero  llamado por parametro
+ *  
+ */
 
-
-
+routerBomberos.get('/id/:id/turnos',(req,res)=>{
+   
+    const id = req.params.id
+    const resultados = bomberos.filter(bomberos => bomberos.id ==id)
+   
+    if(resultados.length==0){
+        return res.status(404).send("no se encontro bombero con ese id "+id)
+    }
+    const resultado2 = resultados.map(turnos=> turnos.turnos);
+    if (resultado2.length==0) {
+        return res.status(404).send("no se encontro turno del bomberos con ese id "+id)
+    }
+    // Devuelve los cursos que coinciden con el tema.
+    res.send(JSON.stringify(resultado2))
+})
+/**
+ *
+    GET /api/bomberos/id/:id/vacaciones
+ * devuelve el turno del bombero  llamado por parametro
+ *  
+ */
+routerBomberos.get('/id/:id/vacaciones',(req,res)=>{
+   
+    const id = req.params.id
+    const resultados = bomberos.filter(bomberos => bomberos.id ==id)
+   
+    if(resultados.length==0){
+        return res.status(404).send("no se encontro bombero con ese id "+id)
+    }
+    const resultado2 = resultados.map(turnos=> turnos.vacaciones);
+    if (resultado2.length==0) {
+        return res.status(404).send("no se encontro vacaciones de ese bombero con ese id "+id)
+    }
+    // Devuelve los cursos que coinciden con el tema.
+    res.send(JSON.stringify(resultado2))
+})
+/**
+ *
+    GET /api/bomberos//api/bomberos/id/:id/ultima-intervencion
+ * devuelve ultima intervencion del bombero  llamado por parametro
+ *  
+ */
+routerBomberos.get('/id/:id/ultima-intervencion',(req,res)=>{
+   
+    const id = req.params.id
+    const resultados = bomberos.filter(bomberos => bomberos.id ==id)
+   
+    if(resultados.length==0){
+        return res.status(404).send("no se encontro bombero con ese id "+id)
+    }
+    const resultado2 = resultados.map(turnos=> turnos.ultima_intervencion);
+    if (resultado2.length==0) {
+        return res.status(404).send("no se encontro ultima intervencion de ese bombero con ese id "+id)
+    }
+    // Devuelve los cursos que coinciden con el tema.
+    res.send(JSON.stringify(resultado2))
+})
+/**
+ *
+    GET /api/bomberos/busqueda?cuartel=ParqueCentral&estado=Activo&orden=edad_desc
+ * devuelve todos los bomberos con el cuartel y el estado  llamado por query y en diferentes ordenes
+ *  
+ */
+routerBomberos.get('/api/bomberos/busqueda',(req,res)=>{
+   
+    const cuartel = req.query.cuartel
+    const estado = req.query.estado
+    const orden =req.query.orden
+    
+ 
+    const resultados = bomberos.filter(bomberos => bomberos.cuartel.toUpperCase() == cuartel.toUpperCase() &&bomberos.estado.toUpperCase()==estado.toUpperCase())
+   
+    if(resultados.length==0){
+        return res.status(404).send("no se encontraron cuarte de "+cuartel)
+    }
+   
+    if(orden.toUpperCase() =='EDAD_ASC'){
+        return res.send(JSON.stringify(resultados.sort((a,b)=> a.edad - b.edad)))
+    }
+    else if(orden.toUpperCase() =='EDAD_DESC'){
+        return res.send(JSON.stringify(resultados.sort((a,b)=>b.edad - a.edad)))
+    }
+    else{
+         return res.status(400).send("parametro de orden no valido " +orden)
+    }
+    // Devuelve los cursos que coinciden con el tema.
+    res.send(JSON.stringify(resultado2))
+})
 
 
 

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import ceu.dam.ad.orm.practicas.biblioteca.model.Carnet;
@@ -16,10 +17,10 @@ import ceu.dam.ad.orm.practicas.biblioteca.service.NotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Component
-@RequiredArgsConstructor
-public class TestBiblioteca {
 
-	private final BibliotecaService service;
+public class TestBiblioteca {
+	@Autowired
+	private  BibliotecaService service;
 	
 	public void test() {
 //        -- Para limpiar la bbdd ANTES de cada ejecución del test:
