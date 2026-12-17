@@ -6,6 +6,9 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class Jugador {
+public Jugador() {
+		// TODO Auto-generated constructor stub
+	}
 private Integer dorsal;
 private String nombre;
 }

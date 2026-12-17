@@ -24,6 +24,7 @@ public class App {
 		EquipoXMLService service = new EquipoXMLService();
 		try {
 			service.writeXmlFromList(lista, "C:\\Users\\daniel.vazquez1\\Documents\\GitHub\\advance2\\Acceso a datos\\ejemplo.xml");
+			System.out.println(service.readXmlFromList("C:\\Users\\daniel.vazquez1\\Documents\\GitHub\\advance2\\Acceso a datos\\ejemplo.xml"));
 			System.out.println("hecho");
 		} catch (EquipoXMLException e) {
 			e.printStackTrace();

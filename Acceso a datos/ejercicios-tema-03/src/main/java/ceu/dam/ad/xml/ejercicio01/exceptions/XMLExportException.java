@@ -1,4 +1,4 @@
-package ceu.dam.ad.xml.exceptions;
+package ceu.dam.ad.xml.ejercicio01.exceptions;
 
 public class XMLExportException extends Exception {
 
